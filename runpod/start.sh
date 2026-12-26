@@ -163,7 +163,7 @@ fetch() {   # fetch <path under models/> <url>: resumable, the file only appears
     for try in 1 2 3 4 5; do
         if curl -fL --retry 5 --retry-delay 5 -C - -s "${auth[@]}" -o "$dst.part" "$url"; then
             # a sign-in page instead of the model: the key is wrong
-            if [ "$(head -c 1 "$dst.part")" = "<" ]; then
+            if head -c 1 "$dst.part" | grep -q "<"; then
                 rm -f "$dst.part"; echo "[ghostai]   FAILED: $1: Civitai did not accept your key"; return 1
             fi
             mv "$dst.part" "$dst"; echo "[ghostai]   done: $1 ($(du -h "$dst" | cut -f1))"; return 0

@@ -23,7 +23,7 @@ Without the key everything else installs, but **RUN won't work**. Keep the key p
 3. **First start takes about 10-25 minutes**: ComfyUI, the nodes and about 67 GB of models are installed. Follow it in **Logs**; it ends with `setup done`.
 4. **Connect → HTTP 8188** opens ComfyUI.
 5. Put your character LoRA in `ComfyUI/models/loras`: open **Connect → HTTP 8888** (JupyterLab), go to `runpod-slim/ComfyUI/models/loras` and drag the file in. Then press **Refresh list** in the workflow.
-6. Open **Workflows** (left side) → **Ghost Krea2 Image Master**. The READ ME note inside explains every step.
+6. ComfyUI first opens its own sample with red boxes: ignore it. Open **Workflows** (left side) → **Ghost Krea2 Image Master**. The READ ME note inside explains every step.
 
 Anyone who has your pod's web address can open it, so don't share the address, and terminate the pod when you're done.
 
