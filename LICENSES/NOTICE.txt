@@ -1,0 +1,17 @@
+Krea 2 is licensed under the Krea 2 Community License Agreement. For more information, visit https://krea.ai/krea-2-licensing.
+
+This workflow does not contain any of the big models. The setup downloads them to your own pod from their original
+pages, and you are bound by each model's own licence.
+
+Under the Krea 2 Community License (copy in this folder): commercial use only below 1,000,000 USD yearly revenue, the
+Acceptable Use Policy, a content filter in your own deployment (section 4.2), and AI disclosure where the law or the
+platform asks for it:
+- Krea 2 Raw, the Krea 2 Turbo LoRA and the text encoder: https://huggingface.co/Comfy-Org/Krea-2
+- Krea2-SAT-IOR v3 by Sateluco, a Krea 2 model: https://civitai.com/models/2838779
+- Krea-2 Depth ControlNet-LoRA by Patil: https://huggingface.co/Patil/Krea-2-depth-controlnet
+This workflow is not an official Krea product and is not endorsed by Krea.
+
+Other parts, each under its own licence:
+- Wan 2.1 VAE, Depth Anything V2 Small, Qwen Image Edit 2511 Lightning, Qwen 2.5 VL 7B, Qwen Image VAE (Apache-2.0).
+- SesquiLSR by Logan Booker (MIT): https://github.com/LoganBooker/SesquiLSR
+- MediaPipe face and pose landmarker models (Apache-2.0), included in ComfyUI-GhostAI-Krea2/models.

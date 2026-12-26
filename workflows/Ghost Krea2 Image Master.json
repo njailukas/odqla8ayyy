@@ -1,0 +1,3447 @@
+{
+ "id": "ghostai-krea2-ghost-krea2-image-master",
+ "revision": 0,
+ "last_node_id": 90,
+ "last_link_id": 28,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "GhostAIKrea2Workflow",
+   "pos": [
+    20,
+    90
+   ],
+   "size": [
+    560,
+    116
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "GhostAIKrea2Workflow"
+   },
+   "widgets_values": [
+    "Ghost Krea2 Image Master",
+    "camera",
+    "ghost"
+   ],
+   "color": "#0b0d12",
+   "bgcolor": "#05060a"
+  },
+  {
+   "id": 2,
+   "type": "MarkdownNote",
+   "pos": [
+    20,
+    246
+   ],
+   "size": [
+    560,
+    600
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "## Ghost Krea2 Image Master\n\nPhotos of **your character** (her Krea 2 LoRA) that look like real phone photos: candid framing, real light, believable skin.\n\n### Start here\n1. In **Your character** (top), click **Her LoRA** and pick it (Krea 2 character LoRAs, in models/loras). Her trigger word fills in by itself (e.g. *M1ra*).\n2. Then go down one of the two ways. Each has its own **RUN**:\n\n### A · Prompt\n- **How it's taken**: Selfie, Mirror selfie or Classic photo. *My own words* = you say it yourself.\n- **Describe the photo**: only the scene, not her looks: what she wears, what she does, where, and the light. *\"in her white apartment living room in a fitted black mini dress\"*. For a man, start with *\"a young man\"*.\n- **Pose and expression** (optional): *\"soft smile, chin resting on her hand\"*. At night add *\"with direct phone flash\"*.\n\n### B · ControlNet\n- Drop **any photo** in box 1. Box 2 shows what Krea follows right away, box 3 shows your character in it after **RUN CONTROLNET**.\n- The **pose and the place** are copied, her face, hair and **body stay hers**, whoever is in the photo.\n- Leave **Outfit, place and light** empty for something similar to the photo: it's read on RUN and fills in (green). Change any word you like. **Read the photo again** starts over.\n- How it's taken (selfie, mirror, classic), how much of her is in it and what her hands do **follow the photo by themselves**. Leave *How closely* at 1.00.\n- Hard sun in the photo becomes *soft daylight*: bright sun can leave rippled shadows on her face. Want sun? Write it in the box.\n\n### After RUN\n- The photo shows up in the gallery on the right (about 45 s on a fast card, 80 s on an L4; the first one after a pod start a few minutes). It's 1872 x 2496 in a 3:4 frame: bigger than Instagram shows.\n- Something off (a mug, text on a sign, a logo)? Press **Fix this** on the photo, say what to change and press **FIX**. Only what changed goes back into your photo.\n- The way you used last stays **Active**: ComfyUI's own Run button and **Regenerate** use that one.\n\n### Tips\n- **How the photo is taken** decides the whole look. **Classic photo** shows most of her body, as if someone else took it. For a close portrait pick **My own words** and say it: *close-up portrait taken from across the table*.\n- Clothes come out with made-up writing on them: say *plain* (*a plain white t-shirt*). Signs too: *signs with unreadable text*.\n- *Laughing* or *big smile* can give a tongue out: *soft laugh*, *smiling with her mouth closed*.\n- Same words = almost the same photo on every seed. For a different photo change a few words (pose, angle, what she holds)."
+   ],
+   "title": "READ ME · how to use",
+   "color": "#1d2431",
+   "bgcolor": "#0c0f16"
+  },
+  {
+   "id": 3,
+   "type": "MarkdownNote",
+   "pos": [
+    20,
+    890
+   ],
+   "size": [
+    560,
+    432
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "### Models\n- **Krea2-SAT-IOR v3** by Sateluco (Civitai 2838779; commercial use, selling images and merges allowed), a Krea 2 model: Krea 2 Community License (free commercial use under $1M yearly revenue)\n- **Krea 2 Raw** by Krea (fp8) + its Turbo LoRA: draws the last 2 steps and the finest detail. Krea 2 Community License. Her LoRA goes on both models by itself.\n- ControlNet (optional): **Krea-2 Depth ControlNet-LoRA** by Patil (Krea 2 Community License) + **Depth Anything V2 Small** (Apache-2.0). Only loaded when you run the ControlNet branch.\n- **SesquiLSR** latent upscaler (MIT)\n- Qwen3-VL 4B text encoder, Wan 2.1 VAE\n- Fix (optional): Qwen Image Edit 2511 Lightning fp8 + Qwen 2.5 VL 7B fp8 + Qwen Image VAE (Apache-2.0). Only loaded when you press FIX.\n\n**Remove metadata** (top of the gallery): on = plain PNG, ready to post; off = the prompt and the workflow are saved inside the photo."
+   ],
+   "title": "READ ME · models and licences",
+   "color": "#1d2431",
+   "bgcolor": "#0c0f16"
+  },
+  {
+   "id": 10,
+   "type": "UNETLoader",
+   "pos": [
+    20,
+    1436
+   ],
+   "size": [
+    560,
+    58
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader",
+    "gx_tidy": true
+   },
+   "widgets_values": [
+    "Krea2-SAT-IORv3.safetensors",
+    "default"
+   ],
+   "title": "Krea 2 IOR v3 · sets the photo",
+   "color": "#151a23",
+   "bgcolor": "#080a0f"
+  },
+  {
+   "id": 11,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    20,
+    1558
+   ],
+   "size": [
+    560,
+    82
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      6,
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly",
+    "gx_char": true
+   },
+   "widgets_values": [
+    "",
+    1.0
+   ],
+   "title": "Your character's LoRA · picked in the panel",
+   "color": "#151a23",
+   "bgcolor": "#080a0f"
+  },
+  {
+   "id": 13,
+   "type": "CLIPLoader",
+   "pos": [
+    20,
+    1704
+   ],
+   "size": [
+    560,
+    58
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 5,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      7,
+      15,
+      16,
+      17,
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader",
+    "gx_tidy": true
+   },
+   "widgets_values": [
+    "qwen3vl_4b_bf16.safetensors",
+    "krea2",
+    "default"
+   ],
+   "title": "Text encoder · Qwen3-VL 4B",
+   "color": "#151a23",
+   "bgcolor": "#080a0f"
+  },
+  {
+   "id": 14,
+   "type": "VAELoader",
+   "pos": [
+    20,
+    1826
+   ],
+   "size": [
+    560,
+    58
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 6,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      8,
+      21
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "Wan2_1_VAE_fp32.safetensors"
+   ],
+   "title": "VAE · Wan 2.1",
+   "color": "#151a23",
+   "bgcolor": "#080a0f"
+  },
+  {
+   "id": 51,
+   "type": "GhostAIKrea2Character",
+   "pos": [
+    632,
+    90
+   ],
+   "size": [
+    2372,
+    352
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "character",
+     "type": "GHOSTAI_KREA2_CHARACTER",
+     "links": [
+      2,
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GhostAIKrea2Character"
+   },
+   "widgets_values": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "title": "Your character",
+   "color": "#0b0d12",
+   "bgcolor": "#05060a"
+  },
+  {
+   "id": 50,
+   "type": "GhostAIKrea2PromptBranch",
+   "pos": [
+    632,
+    560
+   ],
+   "size": [
+    1000,
+    942
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "character",
+     "type": "GHOSTAI_KREA2_CHARACTER",
+     "link": 2
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "name": "shot",
+     "type": "GHOSTAI_KREA2_SHOT",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GhostAIKrea2PromptBranch"
+   },
+   "widgets_values": [
+    "in an open cream linen short-sleeve shirt over a white ribbed tank top and light blue jeans, standing at a stone wall above a mediterranean harbour at sunset, looking away to the side, boats and yachts, pink and yellow houses on the hill, pastel sky",
+    "seen from several metres away",
+    "3:4",
+    "candid full-length photo of",
+    "Smart HDR, crisp detail, everyday photo"
+   ],
+   "title": "A · Prompt",
+   "color": "#0b0d12",
+   "bgcolor": "#05060a"
+  },
+  {
+   "id": 52,
+   "type": "GhostAIKrea2ControlBranch",
+   "pos": [
+    1684,
+    560
+   ],
+   "size": [
+    1320,
+    942
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "character",
+     "type": "GHOSTAI_KREA2_CHARACTER",
+     "link": 3
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 17
+    }
+   ],
+   "outputs": [
+    {
+     "name": "shot",
+     "type": "GHOSTAI_KREA2_SHOT",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GhostAIKrea2ControlBranch"
+   },
+   "widgets_values": [
+    "",
+    1.0,
+    "",
+    "",
+    "3:4",
+    "",
+    ""
+   ],
+   "title": "B · ControlNet",
+   "color": "#0b0d12",
+   "bgcolor": "#05060a"
+  },
+  {
+   "id": 55,
+   "type": "GhostAIKrea2Branch",
+   "pos": [
+    632,
+    1616
+   ],
+   "size": [
+    270,
+    166
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "prompt_shot",
+     "type": "GHOSTAI_KREA2_SHOT",
+     "link": 4
+    },
+    {
+     "name": "control_shot",
+     "type": "GHOSTAI_KREA2_SHOT",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "links": [
+      10,
+      22
+     ]
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "links": [
+      12
+     ]
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "links": [
+      13
+     ]
+    },
+    {
+     "name": "name",
+     "type": "STRING",
+     "links": [
+      25
+     ]
+    },
+    {
+     "name": "trigger",
+     "type": "STRING",
+     "links": [
+      23
+     ]
+    },
+    {
+     "name": "control",
+     "type": "GHOSTAI_KREA2_CONTROL",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GhostAIKrea2Branch"
+   },
+   "widgets_values": [
+    "prompt"
+   ],
+   "title": "Branch · set by RUN",
+   "color": "#151a23",
+   "bgcolor": "#080a0f"
+  },
+  {
+   "id": 41,
+   "type": "RandomNoise",
+   "pos": [
+    942,
+    1616
+   ],
+   "size": [
+    270,
+    82
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 11,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "NOISE",
+     "type": "NOISE",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RandomNoise"
+   },
+   "widgets_values": [
+    2002,
+    "randomize"
+   ],
+   "title": "Seed",
+   "color": "#151a23",
+   "bgcolor": "#080a0f"
+  },
+  {
+   "id": 31,
+   "type": "CLIPTextEncode",
+   "pos": [
+    942,
+    1758
+   ],
+   "size": [
+    270,
+    70
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 7
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": 10,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "title": "Prompt · from the panel",
+   "color": "#151a23",
+   "bgcolor": "#080a0f"
+  },
+  {
+   "id": 90,
+   "type": "656387e3-2c10-567e-beb3-eb26cf5e4dbe",
+   "pos": [
+    1252,
+    1616
+   ],
+   "size": [
+    270,
+    166
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 6
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 8
+    },
+    {
+     "name": "noise",
+     "type": "NOISE",
+     "link": 9
+    },
+    {
+     "name": "prompt",
+     "type": "CONDITIONING",
+     "link": 11
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "link": 12
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": 13
+    },
+    {
+     "name": "control",
+     "type": "GHOSTAI_KREA2_CONTROL",
+     "link": 14
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "656387e3-2c10-567e-beb3-eb26cf5e4dbe"
+   },
+   "widgets_values": [],
+   "title": "Render · IOR v3",
+   "color": "#151a23",
+   "bgcolor": "#080a0f"
+  },
+  {
+   "id": 71,
+   "type": "GhostAIKrea2CharacterFace",
+   "pos": [
+    1562,
+    1616
+   ],
+   "size": [
+    270,
+    206
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 18
+    },
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 19
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 20
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 21
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "link": 22
+    },
+    {
+     "name": "trigger",
+     "type": "STRING",
+     "link": 23
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      24
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GhostAIKrea2CharacterFace",
+    "gx_tidy": true
+   },
+   "widgets_values": [
+    false,
+    0.55
+   ],
+   "title": "Her face · off (for far shots)",
+   "color": "#151a23",
+   "bgcolor": "#080a0f"
+  },
+  {
+   "id": 4,
+   "type": "MarkdownNote",
+   "pos": [
+    1872,
+    1616
+   ],
+   "size": [
+    1132,
+    334
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 15,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "**The Render box** makes the photo in 5 steps: her prompt and an empty canvas → *half size* (steps 1-4: pose, light, the whole photo; in the **ControlNet** branch the first 3 steps follow your pose photo) → *full size* (steps 5-8: the detail; **normal Krea 2** draws the last 2, because IOR v3 alone makes faces red and speckled) → **SesquiLSR** makes it 1.5x larger → a light 3-step pass adds the finest detail. Click the icon in its top right corner (or double-click the box) to look inside; the arrow at the top left brings you back.\n\n**Seed**: *randomize* = a new photo every run; *fixed* = the same photo again, to test one change of words.  **Her face**: a close-up redraw of her face. Switch *enabled* on for far shots if her face drifts."
+   ],
+   "title": "What happens here",
+   "color": "#1d2431",
+   "bgcolor": "#0c0f16"
+  },
+  {
+   "id": 40,
+   "type": "GhostAIKrea2Gallery",
+   "pos": [
+    3056,
+    90
+   ],
+   "size": [
+    1000,
+    1860
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 24
+    },
+    {
+     "name": "name",
+     "type": "STRING",
+     "link": 25
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "GhostAIKrea2Gallery"
+   },
+   "widgets_values": [
+    "imagemaster_famegrid",
+    true
+   ],
+   "color": "#0b0d12",
+   "bgcolor": "#05060a"
+  },
+  {
+   "id": 80,
+   "type": "GhostAIKrea2Fix",
+   "pos": [
+    4160,
+    90
+   ],
+   "size": [
+    760,
+    1470
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 26
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 27
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 28
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GhostAIKrea2Fix"
+   },
+   "widgets_values": [
+    "",
+    "",
+    "",
+    1
+   ],
+   "color": "#0b0d12",
+   "bgcolor": "#05060a"
+  },
+  {
+   "id": 81,
+   "type": "UNETLoader",
+   "pos": [
+    4160,
+    1600
+   ],
+   "size": [
+    760,
+    82
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 18,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      26
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "qwen_image_edit_2511_fp8_e4m3fn_scaled_lightning_comfyui_4steps_v1.0.safetensors",
+    "default"
+   ],
+   "title": "Fix · Qwen Image Edit 2511 Lightning (4 steps) · Apache-2.0",
+   "color": "#151a23",
+   "bgcolor": "#080a0f"
+  },
+  {
+   "id": 82,
+   "type": "CLIPLoader",
+   "pos": [
+    4160,
+    1720
+   ],
+   "size": [
+    760,
+    106
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 19,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      27
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+    "qwen_image",
+    "default"
+   ],
+   "title": "Fix · Qwen 2.5 VL 7B text encoder",
+   "color": "#151a23",
+   "bgcolor": "#080a0f"
+  },
+  {
+   "id": 83,
+   "type": "VAELoader",
+   "pos": [
+    4160,
+    1866
+   ],
+   "size": [
+    760,
+    58
+   ],
+   "flags": {
+    "pinned": true
+   },
+   "order": 20,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      28
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ],
+   "title": "Fix · Qwen Image VAE",
+   "color": "#151a23",
+   "bgcolor": "#080a0f"
+  }
+ ],
+ "links": [
+  [
+   1,
+   10,
+   0,
+   11,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   51,
+   0,
+   50,
+   0,
+   "GHOSTAI_KREA2_CHARACTER"
+  ],
+  [
+   3,
+   51,
+   0,
+   52,
+   0,
+   "GHOSTAI_KREA2_CHARACTER"
+  ],
+  [
+   4,
+   50,
+   0,
+   55,
+   0,
+   "GHOSTAI_KREA2_SHOT"
+  ],
+  [
+   5,
+   52,
+   0,
+   55,
+   1,
+   "GHOSTAI_KREA2_SHOT"
+  ],
+  [
+   6,
+   11,
+   0,
+   90,
+   0,
+   "MODEL"
+  ],
+  [
+   7,
+   13,
+   0,
+   31,
+   0,
+   "CLIP"
+  ],
+  [
+   8,
+   14,
+   0,
+   90,
+   1,
+   "VAE"
+  ],
+  [
+   9,
+   41,
+   0,
+   90,
+   2,
+   "NOISE"
+  ],
+  [
+   10,
+   55,
+   0,
+   31,
+   1,
+   "STRING"
+  ],
+  [
+   11,
+   31,
+   0,
+   90,
+   3,
+   "CONDITIONING"
+  ],
+  [
+   12,
+   55,
+   1,
+   90,
+   4,
+   "INT"
+  ],
+  [
+   13,
+   55,
+   2,
+   90,
+   5,
+   "INT"
+  ],
+  [
+   14,
+   55,
+   5,
+   90,
+   6,
+   "GHOSTAI_KREA2_CONTROL"
+  ],
+  [
+   15,
+   13,
+   0,
+   51,
+   0,
+   "CLIP"
+  ],
+  [
+   16,
+   13,
+   0,
+   50,
+   1,
+   "CLIP"
+  ],
+  [
+   17,
+   13,
+   0,
+   52,
+   1,
+   "CLIP"
+  ],
+  [
+   18,
+   90,
+   0,
+   71,
+   0,
+   "IMAGE"
+  ],
+  [
+   19,
+   11,
+   0,
+   71,
+   1,
+   "MODEL"
+  ],
+  [
+   20,
+   13,
+   0,
+   71,
+   2,
+   "CLIP"
+  ],
+  [
+   21,
+   14,
+   0,
+   71,
+   3,
+   "VAE"
+  ],
+  [
+   22,
+   55,
+   0,
+   71,
+   4,
+   "STRING"
+  ],
+  [
+   23,
+   55,
+   4,
+   71,
+   5,
+   "STRING"
+  ],
+  [
+   24,
+   71,
+   0,
+   40,
+   0,
+   "IMAGE"
+  ],
+  [
+   25,
+   55,
+   3,
+   40,
+   1,
+   "STRING"
+  ],
+  [
+   26,
+   81,
+   0,
+   80,
+   0,
+   "MODEL"
+  ],
+  [
+   27,
+   82,
+   0,
+   80,
+   1,
+   "CLIP"
+  ],
+  [
+   28,
+   83,
+   0,
+   80,
+   2,
+   "VAE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "GHOST · KREA2 IMAGE MASTER · real-looking phone photos of your character",
+   "bounding": [
+    -16,
+    -56,
+    4108,
+    2042
+   ],
+   "color": "#1b212c",
+   "font_size": 24,
+   "flags": {
+    "pinned": true
+   }
+  },
+  {
+   "id": 2,
+   "title": "READ ME",
+   "bounding": [
+    0,
+    0,
+    600,
+    1342
+   ],
+   "color": "#2a3342",
+   "font_size": 24,
+   "flags": {
+    "pinned": true
+   }
+  },
+  {
+   "id": 3,
+   "title": "MODELS",
+   "bounding": [
+    0,
+    1354,
+    600,
+    616
+   ],
+   "color": "#2a3342",
+   "font_size": 24,
+   "flags": {
+    "pinned": true
+   }
+  },
+  {
+   "id": 4,
+   "title": "START HERE · YOUR CHARACTER, then go down: PROMPT or CONTROLNET",
+   "bounding": [
+    612,
+    0,
+    2412,
+    462
+   ],
+   "color": "#323c4e",
+   "font_size": 24,
+   "flags": {
+    "pinned": true
+   }
+  },
+  {
+   "id": 7,
+   "title": "A · PROMPT · write the photo",
+   "bounding": [
+    612,
+    474,
+    1040,
+    1048
+   ],
+   "color": "#323c4e",
+   "font_size": 24,
+   "flags": {
+    "pinned": true
+   }
+  },
+  {
+   "id": 8,
+   "title": "B · CONTROLNET · copy the pose from any photo",
+   "bounding": [
+    1664,
+    474,
+    1360,
+    1048
+   ],
+   "color": "#323c4e",
+   "font_size": 24,
+   "flags": {
+    "pinned": true
+   }
+  },
+  {
+   "id": 5,
+   "title": "RENDER · runs by itself",
+   "bounding": [
+    612,
+    1534,
+    2412,
+    436
+   ],
+   "color": "#222a37",
+   "font_size": 24,
+   "flags": {
+    "pinned": true
+   }
+  },
+  {
+   "id": 6,
+   "title": "OUTPUT · GALLERY (earlier results, download / delete)",
+   "bounding": [
+    3036,
+    0,
+    1040,
+    1970
+   ],
+   "color": "#323c4e",
+   "font_size": 24,
+   "flags": {
+    "pinned": true
+   }
+  },
+  {
+   "id": 9,
+   "title": "GHOST · FIX · change one thing in a photo (a mug, a sign, a logo), keep the rest",
+   "bounding": [
+    4124,
+    -56,
+    832,
+    2042
+   ],
+   "color": "#1b212c",
+   "font_size": 24,
+   "flags": {
+    "pinned": true
+   }
+  },
+  {
+   "id": 10,
+   "title": "FIX · PHOTO, WHAT TO FIX · QWEN EDIT MODELS (loaded only when you press FIX)",
+   "bounding": [
+    4140,
+    0,
+    800,
+    1970
+   ],
+   "color": "#323c4e",
+   "font_size": 24,
+   "flags": {
+    "pinned": true
+   }
+  }
+ ],
+ "definitions": {
+  "subgraphs": [
+   {
+    "id": "656387e3-2c10-567e-beb3-eb26cf5e4dbe",
+    "version": 1,
+    "revision": 0,
+    "config": {},
+    "name": "Render · IOR v3",
+    "state": {
+     "lastGroupId": 6,
+     "lastNodeId": 66,
+     "lastLinkId": 61,
+     "lastRerouteId": 0
+    },
+    "inputNode": {
+     "id": -10,
+     "bounding": [
+      -260,
+      40,
+      120,
+      180
+     ]
+    },
+    "outputNode": {
+     "id": -20,
+     "bounding": [
+      2180,
+      40,
+      120,
+      60
+     ]
+    },
+    "inputs": [
+     {
+      "id": "d27ec308-c5c2-55e4-ac2c-ac35a549d6a5",
+      "name": "model",
+      "type": "MODEL",
+      "linkIds": [
+       45,
+       46
+      ],
+      "pos": [
+       -160,
+       60
+      ]
+     },
+     {
+      "id": "02416595-0ee3-53c4-a754-b43cdd2e6526",
+      "name": "vae",
+      "type": "VAE",
+      "linkIds": [
+       47,
+       48
+      ],
+      "pos": [
+       -160,
+       80
+      ]
+     },
+     {
+      "id": "350fd248-ca91-57f2-8d99-850370a7d45f",
+      "name": "noise",
+      "type": "NOISE",
+      "linkIds": [
+       49,
+       50
+      ],
+      "pos": [
+       -160,
+       100
+      ]
+     },
+     {
+      "id": "eb422685-e84b-5098-9f4b-ee14add4a86c",
+      "name": "prompt",
+      "type": "CONDITIONING",
+      "linkIds": [
+       51,
+       52,
+       53,
+       54,
+       55
+      ],
+      "pos": [
+       -160,
+       120
+      ]
+     },
+     {
+      "id": "90f5fb6a-15ca-5629-8424-bf61f20f3c9a",
+      "name": "width",
+      "type": "INT",
+      "linkIds": [
+       56,
+       57
+      ],
+      "pos": [
+       -160,
+       140
+      ]
+     },
+     {
+      "id": "8d1b59e0-2c7c-5267-be2c-a1aed95235c8",
+      "name": "height",
+      "type": "INT",
+      "linkIds": [
+       58,
+       59
+      ],
+      "pos": [
+       -160,
+       160
+      ]
+     },
+     {
+      "id": "98f368d4-64bc-57ce-8d9a-31b39dae41b8",
+      "name": "control",
+      "type": "GHOSTAI_KREA2_CONTROL",
+      "linkIds": [
+       60
+      ],
+      "pos": [
+       -160,
+       180
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "id": "a5553ccd-169e-55dc-b4bd-153394316c45",
+      "name": "IMAGE",
+      "type": "IMAGE",
+      "linkIds": [
+       61
+      ],
+      "pos": [
+       2200,
+       60
+      ]
+     }
+    ],
+    "widgets": [],
+    "nodes": [
+     {
+      "id": 32,
+      "type": "ConditioningZeroOut",
+      "pos": [
+       0,
+       60
+      ],
+      "size": [
+       340,
+       50
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "conditioning",
+        "type": "CONDITIONING",
+        "link": 51
+       }
+      ],
+      "outputs": [
+       {
+        "name": "CONDITIONING",
+        "type": "CONDITIONING",
+        "links": [
+         12,
+         13,
+         23,
+         32,
+         42
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": [],
+      "title": "No negative (CFG 1)",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 33,
+      "type": "EmptySD3LatentImage",
+      "pos": [
+       0,
+       170
+      ],
+      "size": [
+       340,
+       106
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "width",
+        "type": "INT",
+        "link": 56,
+        "widget": {
+         "name": "width"
+        }
+       },
+       {
+        "name": "height",
+        "type": "INT",
+        "link": 58,
+        "widget": {
+         "name": "height"
+        }
+       }
+      ],
+      "outputs": [
+       {
+        "name": "LATENT",
+        "type": "LATENT",
+        "links": [
+         5
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "EmptySD3LatentImage"
+      },
+      "widgets_values": [
+       1248,
+       1664,
+       1
+      ],
+      "title": "Empty canvas",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 47,
+      "type": "LatentUpscaleBy",
+      "pos": [
+       0,
+       336
+      ],
+      "size": [
+       340,
+       82
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "samples",
+        "type": "LATENT",
+        "link": 5
+       }
+      ],
+      "outputs": [
+       {
+        "name": "LATENT",
+        "type": "LATENT",
+        "links": [
+         8,
+         18
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "LatentUpscaleBy"
+      },
+      "widgets_values": [
+       "bicubic",
+       0.5
+      ],
+      "title": "Half size",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 43,
+      "type": "ModelSamplingAuraFlow",
+      "pos": [
+       440,
+       60
+      ],
+      "size": [
+       340,
+       82
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "model",
+        "type": "MODEL",
+        "link": 45
+       }
+      ],
+      "outputs": [
+       {
+        "name": "MODEL",
+        "type": "MODEL",
+        "links": [
+         6,
+         9,
+         31
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "ModelSamplingAuraFlow"
+      },
+      "widgets_values": [
+       3.75,
+       "flow"
+      ],
+      "title": "Shift 3.75",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 36,
+      "type": "GhostAIKrea2Control",
+      "pos": [
+       0,
+       478
+      ],
+      "size": [
+       340,
+       172
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "model",
+        "type": "MODEL",
+        "link": 9
+       },
+       {
+        "name": "vae",
+        "type": "VAE",
+        "link": 48
+       },
+       {
+        "name": "control",
+        "type": "GHOSTAI_KREA2_CONTROL",
+        "link": 60
+       },
+       {
+        "name": "latent",
+        "type": "LATENT",
+        "link": 8
+       },
+       {
+        "name": "prompt",
+        "type": "CONDITIONING",
+        "link": 54
+       }
+      ],
+      "outputs": [
+       {
+        "name": "model",
+        "type": "MODEL",
+        "links": [
+         10
+        ]
+       },
+       {
+        "name": "prompt",
+        "type": "CONDITIONING",
+        "links": [
+         11,
+         22
+        ]
+       },
+       {
+        "name": "after",
+        "type": "MODEL",
+        "links": [
+         21
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "GhostAIKrea2Control"
+      },
+      "widgets_values": [
+       "depth-control-lora.safetensors"
+      ],
+      "title": "ControlNet · off in Text to image",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 56,
+      "type": "CFGGuider",
+      "pos": [
+       440,
+       786
+      ],
+      "size": [
+       340,
+       98
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "model",
+        "type": "MODEL",
+        "link": 10
+       },
+       {
+        "name": "positive",
+        "type": "CONDITIONING",
+        "link": 11
+       },
+       {
+        "name": "negative",
+        "type": "CONDITIONING",
+        "link": 12
+       }
+      ],
+      "outputs": [
+       {
+        "name": "GUIDER",
+        "type": "GUIDER",
+        "links": [
+         14
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "CFGGuider"
+      },
+      "widgets_values": [
+       1.0
+      ],
+      "title": "Guider · part 1",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 44,
+      "type": "CFGGuider",
+      "pos": [
+       440,
+       202
+      ],
+      "size": [
+       340,
+       98
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "model",
+        "type": "MODEL",
+        "link": 4
+       },
+       {
+        "name": "positive",
+        "type": "CONDITIONING",
+        "link": 52
+       },
+       {
+        "name": "negative",
+        "type": "CONDITIONING",
+        "link": 13
+       }
+      ],
+      "outputs": [
+       {
+        "name": "GUIDER",
+        "type": "GUIDER",
+        "links": [
+         28
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "CFGGuider"
+      },
+      "widgets_values": [
+       1.0
+      ],
+      "title": "Guider · part 3 (Krea 2)",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 42,
+      "type": "KSamplerSelect",
+      "pos": [
+       440,
+       360
+      ],
+      "size": [
+       340,
+       58
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+       {
+        "name": "SAMPLER",
+        "type": "SAMPLER",
+        "links": [
+         15,
+         25,
+         29,
+         34
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+       "euler"
+      ],
+      "title": "Sampler",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 45,
+      "type": "BasicScheduler",
+      "pos": [
+       440,
+       478
+      ],
+      "size": [
+       340,
+       106
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "model",
+        "type": "MODEL",
+        "link": 6
+       }
+      ],
+      "outputs": [
+       {
+        "name": "SIGMAS",
+        "type": "SIGMAS",
+        "links": [
+         7
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+       "simple",
+       8,
+       1.0
+      ],
+      "title": "8 steps",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 46,
+      "type": "SplitSigmas",
+      "pos": [
+       440,
+       644
+      ],
+      "size": [
+       340,
+       82
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "sigmas",
+        "type": "SIGMAS",
+        "link": 7
+       }
+      ],
+      "outputs": [
+       {
+        "name": "high_sigmas",
+        "type": "SIGMAS",
+        "links": [
+         16
+        ]
+       },
+       {
+        "name": "low_sigmas",
+        "type": "SIGMAS",
+        "links": [
+         30
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "SplitSigmas"
+      },
+      "widgets_values": [
+       4
+      ],
+      "title": "Split · 4 half size + 4 full size",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 48,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+       880,
+       60
+      ],
+      "size": [
+       340,
+       126
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "noise",
+        "type": "NOISE",
+        "link": 49
+       },
+       {
+        "name": "guider",
+        "type": "GUIDER",
+        "link": 14
+       },
+       {
+        "name": "sampler",
+        "type": "SAMPLER",
+        "link": 15
+       },
+       {
+        "name": "sigmas",
+        "type": "SIGMAS",
+        "link": 17
+       },
+       {
+        "name": "latent_image",
+        "type": "LATENT",
+        "link": 18
+       }
+      ],
+      "outputs": [
+       {
+        "name": "output",
+        "type": "LATENT",
+        "links": [
+         19
+        ]
+       },
+       {
+        "name": "denoised_output",
+        "type": "LATENT",
+        "links": []
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": [],
+      "title": "Part 1 · half size",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 64,
+      "type": "SplitSigmas",
+      "pos": [
+       880,
+       246
+      ],
+      "size": [
+       340,
+       82
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "sigmas",
+        "type": "SIGMAS",
+        "link": 16
+       }
+      ],
+      "outputs": [
+       {
+        "name": "high_sigmas",
+        "type": "SIGMAS",
+        "links": [
+         17
+        ]
+       },
+       {
+        "name": "low_sigmas",
+        "type": "SIGMAS",
+        "links": [
+         20
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "SplitSigmas"
+      },
+      "widgets_values": [
+       3
+      ],
+      "title": "Split · 3 steps + 1 (ControlNet: no map)",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 65,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+       880,
+       388
+      ],
+      "size": [
+       340,
+       126
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "noise",
+        "type": "NOISE",
+        "link": 26
+       },
+       {
+        "name": "guider",
+        "type": "GUIDER",
+        "link": 24
+       },
+       {
+        "name": "sampler",
+        "type": "SAMPLER",
+        "link": 25
+       },
+       {
+        "name": "sigmas",
+        "type": "SIGMAS",
+        "link": 20
+       },
+       {
+        "name": "latent_image",
+        "type": "LATENT",
+        "link": 19
+       }
+      ],
+      "outputs": [
+       {
+        "name": "output",
+        "type": "LATENT",
+        "links": []
+       },
+       {
+        "name": "denoised_output",
+        "type": "LATENT",
+        "links": [
+         27
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": [],
+      "title": "Part 1 · last step",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 49,
+      "type": "LatentUpscale",
+      "pos": [
+       880,
+       574
+      ],
+      "size": [
+       340,
+       130
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "samples",
+        "type": "LATENT",
+        "link": 27
+       },
+       {
+        "name": "width",
+        "type": "INT",
+        "link": 57,
+        "widget": {
+         "name": "width"
+        }
+       },
+       {
+        "name": "height",
+        "type": "INT",
+        "link": 59,
+        "widget": {
+         "name": "height"
+        }
+       }
+      ],
+      "outputs": [
+       {
+        "name": "LATENT",
+        "type": "LATENT",
+        "links": [
+         36
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "LatentUpscale"
+      },
+      "widgets_values": [
+       "bicubic",
+       1248,
+       1664,
+       "disabled"
+      ],
+      "title": "To full size",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 60,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+       880,
+       764
+      ],
+      "size": [
+       340,
+       126
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "noise",
+        "type": "NOISE",
+        "link": 50
+       },
+       {
+        "name": "guider",
+        "type": "GUIDER",
+        "link": 33
+       },
+       {
+        "name": "sampler",
+        "type": "SAMPLER",
+        "link": 34
+       },
+       {
+        "name": "sigmas",
+        "type": "SIGMAS",
+        "link": 35
+       },
+       {
+        "name": "latent_image",
+        "type": "LATENT",
+        "link": 36
+       }
+      ],
+      "outputs": [
+       {
+        "name": "output",
+        "type": "LATENT",
+        "links": [
+         37
+        ]
+       },
+       {
+        "name": "denoised_output",
+        "type": "LATENT",
+        "links": []
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": [],
+      "title": "Part 2 · full size, IOR v3 (steps 5-6)",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 52,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+       880,
+       950
+      ],
+      "size": [
+       340,
+       126
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "noise",
+        "type": "NOISE",
+        "link": 39
+       },
+       {
+        "name": "guider",
+        "type": "GUIDER",
+        "link": 28
+       },
+       {
+        "name": "sampler",
+        "type": "SAMPLER",
+        "link": 29
+       },
+       {
+        "name": "sigmas",
+        "type": "SIGMAS",
+        "link": 38
+       },
+       {
+        "name": "latent_image",
+        "type": "LATENT",
+        "link": 37
+       }
+      ],
+      "outputs": [
+       {
+        "name": "output",
+        "type": "LATENT",
+        "links": [
+         40
+        ]
+       },
+       {
+        "name": "denoised_output",
+        "type": "LATENT",
+        "links": []
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": [],
+      "title": "Part 3 · full size, Krea 2 (steps 7-8)",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 61,
+      "type": "CFGGuider",
+      "pos": [
+       440,
+       944
+      ],
+      "size": [
+       340,
+       98
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "model",
+        "type": "MODEL",
+        "link": 31
+       },
+       {
+        "name": "positive",
+        "type": "CONDITIONING",
+        "link": 53
+       },
+       {
+        "name": "negative",
+        "type": "CONDITIONING",
+        "link": 32
+       }
+      ],
+      "outputs": [
+       {
+        "name": "GUIDER",
+        "type": "GUIDER",
+        "links": [
+         33
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "CFGGuider"
+      },
+      "widgets_values": [
+       1.0
+      ],
+      "title": "Guider · part 2 (IOR v3)",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 66,
+      "type": "CFGGuider",
+      "pos": [
+       0,
+       710
+      ],
+      "size": [
+       340,
+       98
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "model",
+        "type": "MODEL",
+        "link": 21
+       },
+       {
+        "name": "positive",
+        "type": "CONDITIONING",
+        "link": 22
+       },
+       {
+        "name": "negative",
+        "type": "CONDITIONING",
+        "link": 23
+       }
+      ],
+      "outputs": [
+       {
+        "name": "GUIDER",
+        "type": "GUIDER",
+        "links": [
+         24
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "CFGGuider"
+      },
+      "widgets_values": [
+       1.0
+      ],
+      "title": "Guider · step 4",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 62,
+      "type": "SplitSigmas",
+      "pos": [
+       440,
+       1102
+      ],
+      "size": [
+       340,
+       82
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "sigmas",
+        "type": "SIGMAS",
+        "link": 30
+       }
+      ],
+      "outputs": [
+       {
+        "name": "high_sigmas",
+        "type": "SIGMAS",
+        "links": [
+         35
+        ]
+       },
+       {
+        "name": "low_sigmas",
+        "type": "SIGMAS",
+        "links": [
+         38
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "SplitSigmas"
+      },
+      "widgets_values": [
+       2
+      ],
+      "title": "Split · 2 IOR v3 + 2 Krea 2",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 63,
+      "type": "DisableNoise",
+      "pos": [
+       440,
+       1244
+      ],
+      "size": [
+       340,
+       46
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 19,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+       {
+        "name": "NOISE",
+        "type": "NOISE",
+        "links": [
+         26,
+         39
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "DisableNoise"
+      },
+      "widgets_values": [],
+      "title": "No new noise in between",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 54,
+      "type": "SesquiLatentUpscale",
+      "pos": [
+       1320,
+       60
+      ],
+      "size": [
+       340,
+       106
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "latent",
+        "type": "LATENT",
+        "link": 40
+       }
+      ],
+      "outputs": [
+       {
+        "name": "LATENT",
+        "type": "LATENT",
+        "links": [
+         43
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "SesquiLatentUpscale"
+      },
+      "widgets_values": [
+       "Wan 2.1",
+       1.5,
+       true
+      ],
+      "title": "SesquiLSR · 1.5x",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 53,
+      "type": "ModelSamplingAuraFlow",
+      "pos": [
+       1320,
+       226
+      ],
+      "size": [
+       340,
+       82
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "model",
+        "type": "MODEL",
+        "link": 3
+       }
+      ],
+      "outputs": [
+       {
+        "name": "MODEL",
+        "type": "MODEL",
+        "links": [
+         4,
+         41
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "ModelSamplingAuraFlow"
+      },
+      "widgets_values": [
+       3.5,
+       "flow"
+      ],
+      "title": "Shift 3.5 · skin model",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 55,
+      "type": "KSampler",
+      "pos": [
+       1320,
+       368
+      ],
+      "size": [
+       340,
+       262
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "model",
+        "type": "MODEL",
+        "link": 41
+       },
+       {
+        "name": "positive",
+        "type": "CONDITIONING",
+        "link": 55
+       },
+       {
+        "name": "negative",
+        "type": "CONDITIONING",
+        "link": 42
+       },
+       {
+        "name": "latent_image",
+        "type": "LATENT",
+        "link": 43
+       }
+      ],
+      "outputs": [
+       {
+        "name": "LATENT",
+        "type": "LATENT",
+        "links": [
+         44
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+       0,
+       "fixed",
+       3,
+       1.0,
+       "euler",
+       "normal",
+       0.15
+      ],
+      "title": "Light pass · 3 steps",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 35,
+      "type": "VAEDecode",
+      "pos": [
+       1760,
+       60
+      ],
+      "size": [
+       300,
+       46
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "samples",
+        "type": "LATENT",
+        "link": 44
+       },
+       {
+        "name": "vae",
+        "type": "VAE",
+        "link": 47
+       }
+      ],
+      "outputs": [
+       {
+        "name": "IMAGE",
+        "type": "IMAGE",
+        "links": [
+         61
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "title": "VAE Decode",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 57,
+      "type": "UNETLoader",
+      "pos": [
+       880,
+       1228
+      ],
+      "size": [
+       340,
+       82
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 24,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+       {
+        "name": "MODEL",
+        "type": "MODEL",
+        "links": [
+         1
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+       "krea2_raw_fp8_scaled.safetensors",
+       "default"
+      ],
+      "title": "Krea 2 · draws the skin",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 58,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+       1320,
+       1228
+      ],
+      "size": [
+       340,
+       82
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "model",
+        "type": "MODEL",
+        "link": 1
+       }
+      ],
+      "outputs": [
+       {
+        "name": "MODEL",
+        "type": "MODEL",
+        "links": [
+         2
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+       "krea2_turbo_lora_rank_64_bf16.safetensors",
+       1.0
+      ],
+      "title": "Krea 2 speed-up (Turbo LoRA)",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     },
+     {
+      "id": 59,
+      "type": "GhostAIKrea2SameLoras",
+      "pos": [
+       1760,
+       1228
+      ],
+      "size": [
+       300,
+       66
+      ],
+      "flags": {
+       "pinned": true
+      },
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "model",
+        "type": "MODEL",
+        "link": 2
+       },
+       {
+        "name": "like",
+        "type": "MODEL",
+        "link": 46
+       }
+      ],
+      "outputs": [
+       {
+        "name": "MODEL",
+        "type": "MODEL",
+        "links": [
+         3
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "GhostAIKrea2SameLoras"
+      },
+      "widgets_values": [],
+      "title": "Her LoRA on it too · follows the panel",
+      "color": "#151a23",
+      "bgcolor": "#080a0f"
+     }
+    ],
+    "groups": [
+     {
+      "id": 1,
+      "title": "1 · CANVAS + CONTROLNET",
+      "bounding": [
+       -20,
+       -20,
+       380,
+       848
+      ],
+      "color": "#222a37",
+      "font_size": 24,
+      "flags": {
+       "pinned": true
+      }
+     },
+     {
+      "id": 2,
+      "title": "2 · HOW IT SAMPLES",
+      "bounding": [
+       420,
+       -20,
+       380,
+       1330
+      ],
+      "color": "#222a37",
+      "font_size": 24,
+      "flags": {
+       "pinned": true
+      }
+     },
+     {
+      "id": 3,
+      "title": "3 · THE PHOTO",
+      "bounding": [
+       860,
+       -20,
+       380,
+       1116
+      ],
+      "color": "#222a37",
+      "font_size": 24,
+      "flags": {
+       "pinned": true
+      }
+     },
+     {
+      "id": 4,
+      "title": "4 · LARGER + DETAIL",
+      "bounding": [
+       1300,
+       -20,
+       380,
+       670
+      ],
+      "color": "#222a37",
+      "font_size": 24,
+      "flags": {
+       "pinned": true
+      }
+     },
+     {
+      "id": 5,
+      "title": "5 · TO PIXELS",
+      "bounding": [
+       1740,
+       -20,
+       340,
+       146
+      ],
+      "color": "#222a37",
+      "font_size": 24,
+      "flags": {
+       "pinned": true
+      }
+     },
+     {
+      "id": 6,
+      "title": "THE SKIN · normal Krea 2 draws the last 2 steps and the light pass",
+      "bounding": [
+       860,
+       1158,
+       1220,
+       214
+      ],
+      "color": "#222a37",
+      "font_size": 24,
+      "flags": {
+       "pinned": true
+      }
+     }
+    ],
+    "links": [
+     {
+      "id": 1,
+      "origin_id": 57,
+      "origin_slot": 0,
+      "target_id": 58,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 2,
+      "origin_id": 58,
+      "origin_slot": 0,
+      "target_id": 59,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 3,
+      "origin_id": 59,
+      "origin_slot": 0,
+      "target_id": 53,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 4,
+      "origin_id": 53,
+      "origin_slot": 0,
+      "target_id": 44,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 5,
+      "origin_id": 33,
+      "origin_slot": 0,
+      "target_id": 47,
+      "target_slot": 0,
+      "type": "LATENT"
+     },
+     {
+      "id": 6,
+      "origin_id": 43,
+      "origin_slot": 0,
+      "target_id": 45,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 7,
+      "origin_id": 45,
+      "origin_slot": 0,
+      "target_id": 46,
+      "target_slot": 0,
+      "type": "SIGMAS"
+     },
+     {
+      "id": 8,
+      "origin_id": 47,
+      "origin_slot": 0,
+      "target_id": 36,
+      "target_slot": 3,
+      "type": "LATENT"
+     },
+     {
+      "id": 9,
+      "origin_id": 43,
+      "origin_slot": 0,
+      "target_id": 36,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 10,
+      "origin_id": 36,
+      "origin_slot": 0,
+      "target_id": 56,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 11,
+      "origin_id": 36,
+      "origin_slot": 1,
+      "target_id": 56,
+      "target_slot": 1,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 12,
+      "origin_id": 32,
+      "origin_slot": 0,
+      "target_id": 56,
+      "target_slot": 2,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 13,
+      "origin_id": 32,
+      "origin_slot": 0,
+      "target_id": 44,
+      "target_slot": 2,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 14,
+      "origin_id": 56,
+      "origin_slot": 0,
+      "target_id": 48,
+      "target_slot": 1,
+      "type": "GUIDER"
+     },
+     {
+      "id": 15,
+      "origin_id": 42,
+      "origin_slot": 0,
+      "target_id": 48,
+      "target_slot": 2,
+      "type": "SAMPLER"
+     },
+     {
+      "id": 16,
+      "origin_id": 46,
+      "origin_slot": 0,
+      "target_id": 64,
+      "target_slot": 0,
+      "type": "SIGMAS"
+     },
+     {
+      "id": 17,
+      "origin_id": 64,
+      "origin_slot": 0,
+      "target_id": 48,
+      "target_slot": 3,
+      "type": "SIGMAS"
+     },
+     {
+      "id": 18,
+      "origin_id": 47,
+      "origin_slot": 0,
+      "target_id": 48,
+      "target_slot": 4,
+      "type": "LATENT"
+     },
+     {
+      "id": 19,
+      "origin_id": 48,
+      "origin_slot": 0,
+      "target_id": 65,
+      "target_slot": 4,
+      "type": "LATENT"
+     },
+     {
+      "id": 20,
+      "origin_id": 64,
+      "origin_slot": 1,
+      "target_id": 65,
+      "target_slot": 3,
+      "type": "SIGMAS"
+     },
+     {
+      "id": 21,
+      "origin_id": 36,
+      "origin_slot": 2,
+      "target_id": 66,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 22,
+      "origin_id": 36,
+      "origin_slot": 1,
+      "target_id": 66,
+      "target_slot": 1,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 23,
+      "origin_id": 32,
+      "origin_slot": 0,
+      "target_id": 66,
+      "target_slot": 2,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 24,
+      "origin_id": 66,
+      "origin_slot": 0,
+      "target_id": 65,
+      "target_slot": 1,
+      "type": "GUIDER"
+     },
+     {
+      "id": 25,
+      "origin_id": 42,
+      "origin_slot": 0,
+      "target_id": 65,
+      "target_slot": 2,
+      "type": "SAMPLER"
+     },
+     {
+      "id": 26,
+      "origin_id": 63,
+      "origin_slot": 0,
+      "target_id": 65,
+      "target_slot": 0,
+      "type": "NOISE"
+     },
+     {
+      "id": 27,
+      "origin_id": 65,
+      "origin_slot": 1,
+      "target_id": 49,
+      "target_slot": 0,
+      "type": "LATENT"
+     },
+     {
+      "id": 28,
+      "origin_id": 44,
+      "origin_slot": 0,
+      "target_id": 52,
+      "target_slot": 1,
+      "type": "GUIDER"
+     },
+     {
+      "id": 29,
+      "origin_id": 42,
+      "origin_slot": 0,
+      "target_id": 52,
+      "target_slot": 2,
+      "type": "SAMPLER"
+     },
+     {
+      "id": 30,
+      "origin_id": 46,
+      "origin_slot": 1,
+      "target_id": 62,
+      "target_slot": 0,
+      "type": "SIGMAS"
+     },
+     {
+      "id": 31,
+      "origin_id": 43,
+      "origin_slot": 0,
+      "target_id": 61,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 32,
+      "origin_id": 32,
+      "origin_slot": 0,
+      "target_id": 61,
+      "target_slot": 2,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 33,
+      "origin_id": 61,
+      "origin_slot": 0,
+      "target_id": 60,
+      "target_slot": 1,
+      "type": "GUIDER"
+     },
+     {
+      "id": 34,
+      "origin_id": 42,
+      "origin_slot": 0,
+      "target_id": 60,
+      "target_slot": 2,
+      "type": "SAMPLER"
+     },
+     {
+      "id": 35,
+      "origin_id": 62,
+      "origin_slot": 0,
+      "target_id": 60,
+      "target_slot": 3,
+      "type": "SIGMAS"
+     },
+     {
+      "id": 36,
+      "origin_id": 49,
+      "origin_slot": 0,
+      "target_id": 60,
+      "target_slot": 4,
+      "type": "LATENT"
+     },
+     {
+      "id": 37,
+      "origin_id": 60,
+      "origin_slot": 0,
+      "target_id": 52,
+      "target_slot": 4,
+      "type": "LATENT"
+     },
+     {
+      "id": 38,
+      "origin_id": 62,
+      "origin_slot": 1,
+      "target_id": 52,
+      "target_slot": 3,
+      "type": "SIGMAS"
+     },
+     {
+      "id": 39,
+      "origin_id": 63,
+      "origin_slot": 0,
+      "target_id": 52,
+      "target_slot": 0,
+      "type": "NOISE"
+     },
+     {
+      "id": 40,
+      "origin_id": 52,
+      "origin_slot": 0,
+      "target_id": 54,
+      "target_slot": 0,
+      "type": "LATENT"
+     },
+     {
+      "id": 41,
+      "origin_id": 53,
+      "origin_slot": 0,
+      "target_id": 55,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 42,
+      "origin_id": 32,
+      "origin_slot": 0,
+      "target_id": 55,
+      "target_slot": 2,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 43,
+      "origin_id": 54,
+      "origin_slot": 0,
+      "target_id": 55,
+      "target_slot": 3,
+      "type": "LATENT"
+     },
+     {
+      "id": 44,
+      "origin_id": 55,
+      "origin_slot": 0,
+      "target_id": 35,
+      "target_slot": 0,
+      "type": "LATENT"
+     },
+     {
+      "id": 45,
+      "origin_id": -10,
+      "origin_slot": 0,
+      "target_id": 43,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 46,
+      "origin_id": -10,
+      "origin_slot": 0,
+      "target_id": 59,
+      "target_slot": 1,
+      "type": "MODEL"
+     },
+     {
+      "id": 47,
+      "origin_id": -10,
+      "origin_slot": 1,
+      "target_id": 35,
+      "target_slot": 1,
+      "type": "VAE"
+     },
+     {
+      "id": 48,
+      "origin_id": -10,
+      "origin_slot": 1,
+      "target_id": 36,
+      "target_slot": 1,
+      "type": "VAE"
+     },
+     {
+      "id": 49,
+      "origin_id": -10,
+      "origin_slot": 2,
+      "target_id": 48,
+      "target_slot": 0,
+      "type": "NOISE"
+     },
+     {
+      "id": 50,
+      "origin_id": -10,
+      "origin_slot": 2,
+      "target_id": 60,
+      "target_slot": 0,
+      "type": "NOISE"
+     },
+     {
+      "id": 51,
+      "origin_id": -10,
+      "origin_slot": 3,
+      "target_id": 32,
+      "target_slot": 0,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 52,
+      "origin_id": -10,
+      "origin_slot": 3,
+      "target_id": 44,
+      "target_slot": 1,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 53,
+      "origin_id": -10,
+      "origin_slot": 3,
+      "target_id": 61,
+      "target_slot": 1,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 54,
+      "origin_id": -10,
+      "origin_slot": 3,
+      "target_id": 36,
+      "target_slot": 4,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 55,
+      "origin_id": -10,
+      "origin_slot": 3,
+      "target_id": 55,
+      "target_slot": 1,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 56,
+      "origin_id": -10,
+      "origin_slot": 4,
+      "target_id": 33,
+      "target_slot": 0,
+      "type": "INT"
+     },
+     {
+      "id": 57,
+      "origin_id": -10,
+      "origin_slot": 4,
+      "target_id": 49,
+      "target_slot": 1,
+      "type": "INT"
+     },
+     {
+      "id": 58,
+      "origin_id": -10,
+      "origin_slot": 5,
+      "target_id": 33,
+      "target_slot": 1,
+      "type": "INT"
+     },
+     {
+      "id": 59,
+      "origin_id": -10,
+      "origin_slot": 5,
+      "target_id": 49,
+      "target_slot": 2,
+      "type": "INT"
+     },
+     {
+      "id": 60,
+      "origin_id": -10,
+      "origin_slot": 6,
+      "target_id": 36,
+      "target_slot": 2,
+      "type": "GHOSTAI_KREA2_CONTROL"
+     },
+     {
+      "id": 61,
+      "origin_id": 35,
+      "origin_slot": 0,
+      "target_id": -20,
+      "target_slot": 0,
+      "type": "IMAGE"
+     }
+    ],
+    "extra": {}
+   }
+  ]
+ },
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.42,
+   "offset": [
+    60,
+    120
+   ]
+  },
+  "frontendVersion": "1.30.0"
+ },
+ "version": 0.4
+}
