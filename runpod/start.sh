@@ -186,7 +186,8 @@ if [ "${GHOSTAI_SKIP_MODELS:-0}" != "1" ]; then
     if [ ! -s "$COMFY/models/$IOR" ]; then
         echo "[ghostai] ######################################################################"
         echo "[ghostai] ## THE MAIN PHOTO MODEL IS MISSING: RUN will not work yet.          ##"
-        echo "[ghostai] ## Put your free Civitai API key in CIVITAI_TOKEN (Edit pod ->      ##"
+        echo "[ghostai] ## The Civitai key is missing or wrong. Put your free API key in     ##"
+        echo "[ghostai] ## CIVITAI_TOKEN (Edit pod ->                                       ##"
         echo "[ghostai] ## Environment variables) and restart the pod.                      ##"
         echo "[ghostai] ######################################################################"
     else
