@@ -166,24 +166,15 @@ MODELS=(
     "text_encoders/qwen3vl_4b_fp8_scaled.safetensors|$KREA/text_encoders/qwen3vl_4b_fp8_scaled.safetensors"
     "upscale_models/RealESRGAN_x2.pth|https://huggingface.co/ai-forever/Real-ESRGAN/resolve/main/RealESRGAN_x2.pth"
 )
+LATE=()
 if [ -n "${CIVITAI_TOKEN:-}" ]; then   # from Civitai, with your own key
     MODELS+=("$IOR|https://civitai.com/api/download/models/3317204?fileId=3202897")
     # v2 · Upscale: the skin LoRA (inlineresearch), the Snapshot LoRA (MonkeyForever) and Muse by Stable Yogi (v3.5 Int8
     # Extended, 12.6 GB: eyes and hair). Upscale also runs without them: Krea 2 then does the eyes and hair.
     MODELS+=("loras/inline-skin-lora-krea-2-raw.safetensors|https://civitai.com/api/download/models/3167109?fileId=3047552")
     MODELS+=("loras/RealisticSnapshotKrea2V2.safetensors|https://civitai.com/api/download/models/3371723?fileId=3260432")
-    MUSE="diffusion_models/Krea2/museByStableYogi_v35Int8Extended.safetensors"
-    if [ ! -s "$COMFY/models/$MUSE" ]; then
-        # on a volume that is nearly full Muse is left out, so the models every photo needs always fit
-        free=$(df -BG --output=avail /workspace 2>/dev/null | tail -n 1 | tr -dc '0-9')
-        other=0; for m in "${MODELS[@]}"; do [ -s "$COMFY/models/${m%%|*}" ] || other=$((other + 1)); done
-        need=$([ "$other" -gt 8 ] && echo 92 || echo 16)   # a first start downloads everything else too (about 75 GB)
-        if [ "${free:-0}" -ge "$need" ]; then
-            MODELS+=("$MUSE|https://civitai.com/api/download/models/3258954?fileId=3142504")
-        else
-            echo "[ghostai] NOTE: Muse (12.6 GB, for v2's Upscale) is left out: only ${free:-?} GB free on /workspace. Upscale works without it."
-        fi
-    fi
+    # Muse comes last and on its own: 12.6 GB is the one file a nearly full volume may not have room for
+    LATE+=("diffusion_models/Krea2/museByStableYogi_v35Int8Extended.safetensors|https://civitai.com/api/download/models/3258954?fileId=3142504")
 fi
 fetch() {   # fetch <path under models/> <url>: resumable, the file only appears once it is complete
     local dst="$COMFY/models/$1" url="$2" auth=()
@@ -205,7 +196,7 @@ fetch() {   # fetch <path under models/> <url>: resumable, the file only appears
 }
 if [ "${GHOSTAI_SKIP_MODELS:-0}" != "1" ]; then
     missing=0
-    for m in "${MODELS[@]}"; do [ -s "$COMFY/models/${m%%|*}" ] || missing=$((missing + 1)); done
+    for m in "${MODELS[@]}" "${LATE[@]}"; do [ -s "$COMFY/models/${m%%|*}" ] || missing=$((missing + 1)); done
     if [ "$missing" -gt 0 ]; then
         echo "[ghostai] downloading $missing model file(s): about 88 GB on a first start (15-30 minutes), about 20 GB when only v2 is new"
         free=$(df -BG --output=avail /workspace | tail -n 1 | tr -dc '0-9')
@@ -213,6 +204,9 @@ if [ "${GHOSTAI_SKIP_MODELS:-0}" != "1" ]; then
         pids=()
         for m in "${MODELS[@]}"; do fetch "${m%%|*}" "${m#*|}" & pids+=($!); done
         for p in "${pids[@]}"; do wait "$p" || true; done
+        for m in "${LATE[@]}"; do   # optional files: when one doesn't fit, nothing of it is left behind
+            fetch "${m%%|*}" "${m#*|}" || { rm -f "$COMFY/models/${m%%|*}.part"; echo "[ghostai]   left out: ${m%%|*} (v2's Upscale works without it)"; }
+        done
     fi
     if [ ! -s "$COMFY/models/$IOR" ]; then
         echo "[ghostai] ######################################################################"
