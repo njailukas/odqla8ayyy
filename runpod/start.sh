@@ -3,8 +3,10 @@
 #
 # The template runs this before the image's own /start.sh (runpod/comfyui, which starts SSH, JupyterLab and ComfyUI). It:
 #   1. sets ComfyUI to the tested version (v0.48.0) and installs the Python packages the nodes need,
-#   2. installs (or updates) the GhostAI Krea2 nodes, the SesquiLSR nodes and the workflow,
-#   3. downloads the models that are missing (about 67 GB, only on the first start),
+#   2. installs (or updates) the GhostAI Krea2 nodes, the SesquiLSR nodes and the workflows. There are two versions, side by
+#      side: the first one ("Ghost Krea2 Image Master") and v2 ("Ghost Krea2 Image Master v2"). Each has its own nodes
+#      folder and its own names, so one never changes the other,
+#   3. downloads the models that are missing (about 88 GB, only on the first start),
 #   4. hands over to /start.sh, which starts ComfyUI on port 8188.
 # Everything lives under /workspace, so on a network volume later starts take about a minute.
 # Log: /workspace/ghostai_krea2_setup.log
@@ -90,8 +92,12 @@ elif [ "${GHOSTAI_UPDATE:-1}" = "1" ]; then
     git -C "$SRC" fetch --depth 1 origin "$REPO_BRANCH" && git -C "$SRC" reset --hard FETCH_HEAD >/dev/null
     [ "$old" != "$(git -C "$SRC" rev-parse HEAD)" ] && { echo "[ghostai] nodes updated"; NEED_PIP=1; }
 fi
-mkdir -p "$COMFY/custom_nodes/ComfyUI-GhostAI-Krea2" "$COMFY/user/default/workflows"
-rsync -a --delete --exclude="__pycache__" "$SRC/ComfyUI-GhostAI-Krea2/" "$COMFY/custom_nodes/ComfyUI-GhostAI-Krea2/"
+mkdir -p "$COMFY/user/default/workflows"
+for pack in ComfyUI-GhostAI-Krea2 ComfyUI-GhostAI-Krea2-V2; do   # the first version and v2: separate folders, separate names
+    [ -d "$SRC/$pack" ] || continue
+    mkdir -p "$COMFY/custom_nodes/$pack"
+    rsync -a --delete --exclude="__pycache__" "$SRC/$pack/" "$COMFY/custom_nodes/$pack/"
+done
 if [ ! -f "$COMFY/custom_nodes/SesquiLSR/nodes.py" ]; then
     echo "[ghostai] downloading the SesquiLSR nodes"
     mkdir -p "$COMFY/custom_nodes/SesquiLSR"
@@ -127,8 +133,9 @@ if [ "${NEED_PIP:-0}" = "1" ] || [ ! -f "$VENV/.ghostai-krea2-pip-done" ]; then
     # keep the image's PyTorch / CUDA build; everything else follows ComfyUI
     pins=$(mktemp)
     grep -E '^(torch|torchvision|torchaudio|triton|xformers)==' /opt/comfyui-runtime-constraints.txt > "$pins" 2>/dev/null || true
-    PIP_CONSTRAINT="$pins" "$VENV/bin/python" -m pip install -q --disable-pip-version-check \
-        -r "$COMFY/requirements.txt" -r "$COMFY/custom_nodes/ComfyUI-GhostAI-Krea2/requirements.txt"
+    reqs=(-r "$COMFY/requirements.txt" -r "$COMFY/custom_nodes/ComfyUI-GhostAI-Krea2/requirements.txt")
+    [ -f "$COMFY/custom_nodes/ComfyUI-GhostAI-Krea2-V2/requirements.txt" ] && reqs+=(-r "$COMFY/custom_nodes/ComfyUI-GhostAI-Krea2-V2/requirements.txt")
+    PIP_CONSTRAINT="$pins" "$VENV/bin/python" -m pip install -q --disable-pip-version-check "${reqs[@]}"
     rm -f "$pins"
     touch "$VENV/.ghostai-krea2-pip-done"
 fi
@@ -143,7 +150,7 @@ MODELS=(
     "text_encoders/qwen3vl_4b_bf16.safetensors|$KREA/text_encoders/qwen3vl_4b_bf16.safetensors"
     "loras/krea2_turbo_lora_rank_64_bf16.safetensors|$KREA/loras/krea2_turbo_lora_rank_64_bf16.safetensors"
     "vae/Wan2_1_VAE_fp32.safetensors|https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/Wan2_1_VAE_fp32.safetensors"
-    # ControlNet
+    # ControlNet (first version)
     "loras/depth-control-lora.safetensors|https://huggingface.co/Patil/Krea-2-depth-controlnet/resolve/main/depth-control-lora.safetensors"
     "depth_anything/Depth-Anything-V2-Small-hf/model.safetensors|$DA/model.safetensors"
     "depth_anything/Depth-Anything-V2-Small-hf/config.json|$DA/config.json"
@@ -152,8 +159,32 @@ MODELS=(
     "diffusion_models/qwen_image_edit_2511_fp8_e4m3fn_scaled_lightning_comfyui_4steps_v1.0.safetensors|https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning/resolve/main/qwen_image_edit_2511_fp8_e4m3fn_scaled_lightning_comfyui_4steps_v1.0.safetensors"
     "text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors|$QWEN/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors"
     "vae/qwen_image_vae.safetensors|$QWEN/vae/qwen_image_vae.safetensors"
+    # v2 · ControlNet: the pose LoRA and the pose reader (both Apache-2.0)
+    "loras/krea2_turbo_openpose_controlnet.safetensors|https://huggingface.co/thedeoxen/Krea-2-pose-controlnet/resolve/main/krea2_turbo_openpose_controlnet.safetensors"
+    "dwpose/dw-ll_ucoco_384_bs5.torchscript.pt|https://huggingface.co/hr16/DWPose-TorchScript-BatchSize5/resolve/main/dw-ll_ucoco_384_bs5.torchscript.pt"
+    # v2 · Upscale
+    "text_encoders/qwen3vl_4b_fp8_scaled.safetensors|$KREA/text_encoders/qwen3vl_4b_fp8_scaled.safetensors"
+    "upscale_models/RealESRGAN_x2.pth|https://huggingface.co/ai-forever/Real-ESRGAN/resolve/main/RealESRGAN_x2.pth"
 )
-[ -n "${CIVITAI_TOKEN:-}" ] && MODELS+=("$IOR|https://civitai.com/api/download/models/3317204?fileId=3202897")
+if [ -n "${CIVITAI_TOKEN:-}" ]; then   # from Civitai, with your own key
+    MODELS+=("$IOR|https://civitai.com/api/download/models/3317204?fileId=3202897")
+    # v2 · Upscale: the skin LoRA (inlineresearch), the Snapshot LoRA (MonkeyForever) and Muse by Stable Yogi (v3.5 Int8
+    # Extended, 12.6 GB: eyes and hair). Upscale also runs without them: Krea 2 then does the eyes and hair.
+    MODELS+=("loras/inline-skin-lora-krea-2-raw.safetensors|https://civitai.com/api/download/models/3167109?fileId=3047552")
+    MODELS+=("loras/RealisticSnapshotKrea2V2.safetensors|https://civitai.com/api/download/models/3371723?fileId=3260432")
+    MUSE="diffusion_models/Krea2/museByStableYogi_v35Int8Extended.safetensors"
+    if [ ! -s "$COMFY/models/$MUSE" ]; then
+        # on a volume that is nearly full Muse is left out, so the models every photo needs always fit
+        free=$(df -BG --output=avail /workspace 2>/dev/null | tail -n 1 | tr -dc '0-9')
+        other=0; for m in "${MODELS[@]}"; do [ -s "$COMFY/models/${m%%|*}" ] || other=$((other + 1)); done
+        need=$([ "$other" -gt 8 ] && echo 92 || echo 16)   # a first start downloads everything else too (about 75 GB)
+        if [ "${free:-0}" -ge "$need" ]; then
+            MODELS+=("$MUSE|https://civitai.com/api/download/models/3258954?fileId=3142504")
+        else
+            echo "[ghostai] NOTE: Muse (12.6 GB, for v2's Upscale) is left out: only ${free:-?} GB free on /workspace. Upscale works without it."
+        fi
+    fi
+fi
 fetch() {   # fetch <path under models/> <url>: resumable, the file only appears once it is complete
     local dst="$COMFY/models/$1" url="$2" auth=()
     [ -s "$dst" ] && return 0
@@ -176,9 +207,9 @@ if [ "${GHOSTAI_SKIP_MODELS:-0}" != "1" ]; then
     missing=0
     for m in "${MODELS[@]}"; do [ -s "$COMFY/models/${m%%|*}" ] || missing=$((missing + 1)); done
     if [ "$missing" -gt 0 ]; then
-        echo "[ghostai] downloading $missing model file(s), about 67 GB on the first start (10-25 minutes)"
+        echo "[ghostai] downloading $missing model file(s): about 88 GB on a first start (15-30 minutes), about 20 GB when only v2 is new"
         free=$(df -BG --output=avail /workspace | tail -n 1 | tr -dc '0-9')
-        [ "${free:-0}" -lt 70 ] && echo "[ghostai] NOTE: ${free} GB free on /workspace; a first start needs about 70 GB"
+        [ "${free:-0}" -lt 10 ] && echo "[ghostai] NOTE: only ${free} GB free on /workspace; a first start needs about 95 GB, v2 alone about 20 GB"
         pids=()
         for m in "${MODELS[@]}"; do fetch "${m%%|*}" "${m#*|}" & pids+=($!); done
         for p in "${pids[@]}"; do wait "$p" || true; done
@@ -196,5 +227,5 @@ if [ "${GHOSTAI_SKIP_MODELS:-0}" != "1" ]; then
 fi
 
 trap - ERR
-echo "[ghostai] setup done. ComfyUI opens on port 8188 in a moment; the workflow is under Workflows."
+echo "[ghostai] setup done. ComfyUI opens on port 8188 in a moment. Under Workflows: 'Ghost Krea2 Image Master' (first version) and 'Ghost Krea2 Image Master v2'."
 hand_over

@@ -15,3 +15,19 @@ Other parts, each under its own licence:
 - Wan 2.1 VAE, Depth Anything V2 Small, Qwen Image Edit 2511 Lightning, Qwen 2.5 VL 7B, Qwen Image VAE (Apache-2.0).
 - SesquiLSR by Logan Booker (MIT): https://github.com/LoganBooker/SesquiLSR
 - MediaPipe face and pose landmarker models (Apache-2.0), included in ComfyUI-GhostAI-Krea2/models.
+
+Version 2 (ComfyUI-GhostAI-Krea2-V2, workflow "Ghost Krea2 Image Master v2") adds:
+- Krea-2 pose ControlNet-LoRA by thedeoxen (Apache-2.0): https://huggingface.co/thedeoxen/Krea-2-pose-controlnet
+- DWPose pose reader by IDEA-Research (Apache-2.0), TorchScript export: https://huggingface.co/hr16/DWPose-TorchScript-BatchSize5
+- Inline Skin LoRA "Krea 2 Realistic Skin Texture" by inlineresearch, a Krea 2 model (Krea 2 Community License; its page
+  allows commercial use and selling): https://civitai.com/models/2808600
+- Realistic Snapshot LoRA by MonkeyForever, a Krea 2 model (its page allows selling your images; credit the author; the
+  file itself may not be sold): https://civitai.com/models/2268008
+- RealESRGAN_x2 by ai-forever (BSD-3-Clause): https://huggingface.co/ai-forever/Real-ESRGAN
+- MediaPipe hand landmarker and selfie segmentation models (Apache-2.0), included in ComfyUI-GhostAI-Krea2-V2/models.
+- Reference-attention code adapted from comfyui-krea2-ostris-edit by Ostris, LLC (MIT; notice inside
+  ghostai_krea2v2_isolate.py).
+- Muse by Stable Yogi (v3.5 Int8 Extended), a Krea 2 model: not included here. The setup downloads it to your own pod
+  from its Civitai page with your own Civitai key: https://civitai.com/models/2741166 . Its terms on that page are
+  stricter than the other models' (commercial use is limited there): read them before you use upscaled photos
+  commercially. The Upscale section also works without Muse.
