@@ -27,6 +27,10 @@ Version 2 (ComfyUI-GhostAI-Krea2-V2, workflow "Ghost Krea2 Image Master v2") add
 - MediaPipe hand landmarker and selfie segmentation models (Apache-2.0), included in ComfyUI-GhostAI-Krea2-V2/models.
 - Reference-attention code adapted from comfyui-krea2-ostris-edit by Ostris, LLC (MIT; notice inside
   ghostai_krea2v2_isolate.py).
+- ComfyUI Impact Pack (GPL-3.0) and ComfyUI Impact Subpack (AGPL-3.0) by ltdrdata, with the Ultralytics package
+  (AGPL-3.0): not included here; the setup installs them unchanged from their own pages, as separate node packs:
+  https://github.com/ltdrdata/ComfyUI-Impact-Pack , https://github.com/ltdrdata/ComfyUI-Impact-Subpack
+- Eye detect by Sindyxx, the eye finder Eyes.pt (its page allows commercial use): https://civitai.com/models/2353234
 - Muse by Stable Yogi (v3.5 Int8 Extended), a Krea 2 model: not included here. The setup downloads it to your own pod
   from its Civitai page with your own Civitai key: https://civitai.com/models/2741166 . Its terms on that page are
   stricter than the other models' (commercial use is limited there): read them before you use upscaled photos

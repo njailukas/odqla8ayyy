@@ -23,7 +23,7 @@ The main photo model is on Civitai, which only gives it to signed-in accounts. T
 1. Sign in at civitai.com, open your account settings and create a key under **API Keys**.
 2. On this deploy page press **Edit Template**, open **Environment Variables** and replace the text in `CIVITAI_TOKEN` with your key.
 
-Without the key everything else installs, but **RUN won't work** (and v2's Upscale runs without Muse and its two LoRAs). Keep the key private: don't share a screenshot that shows it.
+Without the key everything else installs, but **RUN won't work** (and v2's Upscale runs without Muse, its two LoRAs and the eye finder). Keep the key private: don't share a screenshot that shows it.
 
 ## How to start
 1. **Choose how to run it:**

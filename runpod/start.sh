@@ -26,6 +26,12 @@ REPO_URL="${GHOSTAI_REPO:-https://github.com/njailukas/odqla8ayyy.git}"
 REPO_BRANCH="${GHOSTAI_BRANCH:-main}"
 COMFY_TAG="v0.48.0"
 SESQUI="ea7626acf1aa6f849fbd8d8621493d02c00c49a3"      # the tested version (MIT)
+# v2's Upscale finds and redraws the eyes with these two node packs. They are installed as they are, from their own pages,
+# under their own licences (Impact Pack 9.7.2: GPL-3.0; Impact Subpack 1.3.6: AGPL-3.0). If you already have them, yours stay.
+EXTRA_NODES=(
+    "ComfyUI-Impact-Pack|ltdrdata/ComfyUI-Impact-Pack|d85521874f1f6491379840b87df31cb281b057e4"
+    "ComfyUI-Impact-Subpack|ltdrdata/ComfyUI-Impact-Subpack|b4bf952cde06df01eb3deff27d6dc6a9fc9d464a"
+)
 ROOT="/workspace/runpod-slim"
 COMFY="$ROOT/ComfyUI"
 SRC="$ROOT/ghostai-krea2-src"
@@ -103,6 +109,15 @@ if [ ! -f "$COMFY/custom_nodes/SesquiLSR/nodes.py" ]; then
     mkdir -p "$COMFY/custom_nodes/SesquiLSR"
     curl -fsSL "https://github.com/LoganBooker/SesquiLSR/archive/${SESQUI}.tar.gz" | tar xz -C "$COMFY/custom_nodes/SesquiLSR" --strip-components=1 --exclude="*/benchmark"
 fi
+for one in "${EXTRA_NODES[@]}"; do
+    name=${one%%|*}; rest=${one#*|}
+    if [ ! -f "$COMFY/custom_nodes/$name/__init__.py" ]; then
+        echo "[ghostai] downloading the $name nodes"
+        mkdir -p "$COMFY/custom_nodes/$name"
+        curl -fsSL "https://github.com/${rest%%|*}/archive/${rest#*|}.tar.gz" | tar xz -C "$COMFY/custom_nodes/$name" --strip-components=1
+        NEED_PIP=1
+    fi
+done
 # a fresh ComfyUI opens its Templates browser over everything: skip that intro (only when there are no settings yet)
 [ -f "$COMFY/user/default/comfy.settings.json" ] || echo '{"Comfy.TutorialCompleted": true}' > "$COMFY/user/default/comfy.settings.json"
 # The workflow: a copy you edited and saved is never overwritten. A copy that is still exactly what an earlier version of
@@ -134,7 +149,9 @@ if [ "${NEED_PIP:-0}" = "1" ] || [ ! -f "$VENV/.ghostai-krea2-pip-done" ]; then
     pins=$(mktemp)
     grep -E '^(torch|torchvision|torchaudio|triton|xformers)==' /opt/comfyui-runtime-constraints.txt > "$pins" 2>/dev/null || true
     reqs=(-r "$COMFY/requirements.txt" -r "$COMFY/custom_nodes/ComfyUI-GhostAI-Krea2/requirements.txt")
-    [ -f "$COMFY/custom_nodes/ComfyUI-GhostAI-Krea2-V2/requirements.txt" ] && reqs+=(-r "$COMFY/custom_nodes/ComfyUI-GhostAI-Krea2-V2/requirements.txt")
+    for more in ComfyUI-GhostAI-Krea2-V2 ComfyUI-Impact-Pack ComfyUI-Impact-Subpack; do
+        [ -f "$COMFY/custom_nodes/$more/requirements.txt" ] && reqs+=(-r "$COMFY/custom_nodes/$more/requirements.txt")
+    done
     PIP_CONSTRAINT="$pins" "$VENV/bin/python" -m pip install -q --disable-pip-version-check "${reqs[@]}"
     rm -f "$pins"
     touch "$VENV/.ghostai-krea2-pip-done"
@@ -173,6 +190,8 @@ if [ -n "${CIVITAI_TOKEN:-}" ]; then   # from Civitai, with your own key
     # Extended, 12.6 GB: eyes and hair). Upscale also runs without them: Krea 2 then does the eyes and hair.
     MODELS+=("loras/inline-skin-lora-krea-2-raw.safetensors|https://civitai.com/api/download/models/3167109?fileId=3047552")
     MODELS+=("loras/RealisticSnapshotKrea2V2.safetensors|https://civitai.com/api/download/models/3371723?fileId=3260432")
+    # v2 · Upscale: the eye finder (Eye detect by Sindyxx, 22 MB). Without it the built-in eye step runs.
+    MODELS+=("ultralytics/bbox/Eyes.pt|https://civitai.com/api/download/models/2646753?fileId=2534425")
     # Muse comes last and on its own: 12.6 GB is the one file a nearly full volume may not have room for
     LATE+=("diffusion_models/Krea2/museByStableYogi_v35Int8Extended.safetensors|https://civitai.com/api/download/models/3258954?fileId=3142504")
 fi
